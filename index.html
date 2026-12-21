@@ -57,7 +57,7 @@ const save=()=>{if(canSave)try{localStorage.setItem('bmt1',JSON.stringify(S))}ca
 const L=k=>S.log[k]||(S.log[k]={s:{},run:{},note:''});
 const key=()=>S.w+'-'+day;
 function steps(w,d){if(d>4)return[];const v=RUN[d][1][w];
-if(d==0){const n=parseInt(v),o=[['Calentamiento','8–10 min suave y movilidad dinámica']];for(let i=1;i<=n;i++)o.push([`Intervalo ${i} de ${n}: 400 m`,(w==3?'Fácil':'Orientativo 2:12–2:18 (8:50–9:15 min/milla)')+(i<n?'. Recupera unos 200 m caminando o trotando':'')]);o.push(['Enfriamiento','5 min suaves']);return o}
+if(d==0){const n=parseInt(v),o=[['Calentamiento','8–10 min suave y movilidad dinámica']];o.push([`Intervalos: ${n} × 400 m`,(w==3?'Fácil':'Orientativo 2:12–2:18 por 400 m (8:50–9:15 min/milla)')+'. Entre repeticiones, recupera unos 200 m caminando o trotando']);o.push(['Enfriamiento','5 min suaves']);return o}
 return[['Bloque principal: '+v,d==2?'Esfuerzo 6–7/10: firme, controlado y sostenible':'Conversacional: frases completas. Con calor, guíate por esfuerzo'+(d==4?'. Si las piernas pesan, camina u omite':'')]]}
 const exs=d=>GYM[d]?GYM[d][2]:[];
 function prog(w,d){const l=S.log[w+'-'+d]||{s:{},run:{}};let a=0,b=0;steps(w,d).forEach((_,i)=>{b++;if(l.run[i])a++});exs(d).forEach(e=>{const req=e.s-(e.opt||0);b+=req;a+=Math.min(req,(l.s[e.id]||[]).filter(x=>x&&x.d).length)});return[a,b]}
